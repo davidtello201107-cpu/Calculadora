@@ -25,7 +25,7 @@ class Calculadora(App):
 
         self.operacion = ""
         self.historial = []
-        self.archivo = "historial.json"
+        self.archivo = os.path.join(self.user_data_dir, "historial.json")
 
         self.cargar_historial()
 
@@ -34,7 +34,6 @@ class Calculadora(App):
             padding=18,
             spacing=12
         )
-
         titulo = Label(
             text="MI CALCULADORA",
             font_size=22,
