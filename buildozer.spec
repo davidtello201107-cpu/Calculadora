@@ -14,7 +14,17 @@ version = 1.0
 requirements = python3,kivy
 
 orientation = portrait
-
 fullscreen = 0
 
-android.archs = arm64-v8a, armeabi-v7a
+android.api = 35
+android.minapi = 23
+android.ndk_api = 23
+
+android.archs = arm64-v8a
+
+android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
+
+android.skip_update = True
+android.accept_sdk_license = True
+android.private_storage = True
