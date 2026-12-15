@@ -63,7 +63,9 @@ jobs:
           pip install buildozer setuptools Cython==0.29.34
 
       - name: Construir APK
-        run: buildozer -v android debug
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
