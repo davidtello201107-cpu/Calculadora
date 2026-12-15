@@ -33,6 +33,20 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.3.13750724'
+      
+      - name: Corregir ruta de SDK Manager
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "No se encontro sdkmanager"
+            exit 1
+          fi
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
+          AVDMANAGER="$(dirname "$SDKMANAGER")/avdmanager"
+          if [ -f "$AVDMANAGER" ]; then
+            ln -sf "$AVDMANAGER" "$ANDROID_HOME/tools/bin/avdmanager"
+          fi
 
       - name: Instalar dependencias de Linux
         run: |
